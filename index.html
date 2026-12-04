@@ -1279,7 +1279,7 @@
       const code = String(codeText).trim();
 
       // Jika sudah hadir (data tempatan), tidak perlu ke pelayan.
-      const known = DB.students.find(s => s.id.toUpperCase() === code.toUpperCase());
+      const known = DB.students.find(s => s.id.toUpperCase() === code.toUpperCase() || (s.qr && s.qr === code));
       if (known) {
         const rec = getAttendanceMapForDate(dateStr).get(known.id);
         if (rec && rec.status === 'HADIR') {
@@ -1574,7 +1574,7 @@
         grid.appendChild(card);
         if (typeof QRCode !== 'undefined') {
           new QRCode(card.querySelector('.qr-card-box'), {
-            text: s.id, width: 104, height: 104,
+            text: s.qr || s.id, width: 104, height: 104,
             colorDark: '#111111', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M
           });
         }
